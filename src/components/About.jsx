@@ -47,15 +47,15 @@ export default function About() {
   const storyProduct = inventory.products[0]
   return (
     <div className="about-page">
-      <header className="editorial-heading"><p className="eyebrow">GET TO KNOW US</p><h1>A thoughtful edit.<br /><em>A shared vision.</em></h1><p>Clothing Store brings together thoughtfully selected clothing and accessories, connecting everyday simplicity with individual expression.</p></header>
+      <header className="editorial-heading"><p className="eyebrow">GET TO KNOW US</p><h1>Made for bunnies.<br /><em>Loved by their people.</em></h1><p>Burrow makes houses, accessories and funny little extras for pet rabbits, all designed with rabbits in mind.</p></header>
       <section className="story-grid" aria-labelledby="story-heading">
         <div className="story-image"><InventoryStatus {...inventory} />{storyProduct && <img src={storyProduct.image} alt={storyProduct.name} loading="lazy" />}</div>
-        <div className="story-copy"><p className="eyebrow">OUR STORY</p><h2 id="story-heading">Fewer distractions.<br />More personal style.</h2><p>Our collection brings together clothing and accessories that can stand on their own or work together, giving you room to express your personal style.</p><p>We built this store around clear product presentation and an easy-to-follow shopping journey, giving every piece room to speak for itself.</p></div>
+        <div className="story-copy"><p className="eyebrow">OUR STORY</p><h2 id="story-heading">A shop made<br />just for bunnies.</h2><p>Most pet stores are built around dogs and cats, and rabbits get one small shelf in the back. Burrow is a whole shop for them: sturdy houses, accessories that actually fit, and silly extras that make bunny life more fun.</p><p>We keep the collection small, choose rabbit-safe materials, and make shopping for your bunny as easy as it should be.</p></div>
       </section>
       <section className="values-grid" aria-label="Mission, vision, and strategy">
-        <article><p className="eyebrow">01 / OUR MISSION</p><h2>Confidence, every day.</h2><p>To help customers express their personal style through a considered selection of clothing and accessories and an approachable shopping experience.</p></article>
-        <article><p className="eyebrow">02 / OUR VISION</p><h2>A place to find your style.</h2><p>To become a trusted fashion destination where customers can discover pieces that complement their lives and feel distinctly their own.</p></article>
-        <article><p className="eyebrow">03 / OUR STRATEGY</p><h2>Thoughtful at every step.</h2><p>We focus on a concise collection, clear product information, and consistent service. Listening to customer feedback will guide improvements to our selection and shopping experience.</p></article>
+        <article><p className="eyebrow">01 / OUR MISSION</p><h2>Happy bunnies, every day.</h2><p>To make bunnies more comfortable and their people a little happier, with safe, adorable accessories and a friendly shopping experience.</p></article>
+        <article><p className="eyebrow">02 / OUR VISION</p><h2>The bunny destination.</h2><p>To become the go-to shop for rabbit owners, from first-time bunny parents to lifelong rabbit lovers.</p></article>
+        <article><p className="eyebrow">03 / OUR STRATEGY</p><h2>Small, safe and sweet.</h2><p>We keep a focused collection, check every item for bunny safety, and let customers (and their bunnies) tell us what to stock next.</p></article>
       </section>
       <section className="team-section" aria-labelledby="team-heading">
         <div className="section-heading"><div><p className="eyebrow">THE PEOPLE BEHIND THE VISION</p><h2 id="team-heading">Meet Our Executives</h2></div></div>

@@ -22,19 +22,20 @@ def call(resource, path=None, query=None):
 
 
 status, body = call(BASE)
-assert status == 200 and len(body) == 5
+assert status == 200 and len(body) == 17
 assert set(body[0]) == {'id', 'name', 'price', 'description', 'image', 'availableQty'}
-assert body[0] == {'id': 0, 'name': 'Sage Dress', 'price': 280.0, 'availableQty': 12,
-                   'description': 'Flowing midi dress in soft sage linen.', 'image': '/images/sage-dress.jpeg'}
-assert [i['id'] for i in body] == [0, 1, 2, 3, 4]
+assert body[0] == {'id': 0, 'name': 'Personalized A-Frame Bunny Cottage', 'price': 149.0, 'availableQty': 6,
+                   'description': 'Two-level wooden A-frame with stairs, a balcony, and a name plaque made for your bunny.',
+                   'image': '/images/aframe-cottage.jpg'}
+assert [i['id'] for i in body] == list(range(17))
 
 assert call(BASE + '/items/{id}', {'id': '2'}) == (200, body[2])
 assert call(BASE + '/items/{id}', {'id': '99'})[0] == 404
 assert call(BASE + '/items/{id}', {'id': 'abc'})[0] == 400
 
-status, hits = call(BASE + '/items', query={'name': 'dress'})
-assert status == 200 and [i['id'] for i in hits] == [0]
-assert call(BASE + '/items', query={'name': 'DRESS'})[1] == hits
+status, hits = call(BASE + '/items', query={'name': 'carrier'})
+assert status == 200 and [i['id'] for i in hits] == [5, 14]
+assert call(BASE + '/items', query={'name': 'CARRIER'})[1] == hits
 assert call(BASE + '/items', query={'name': 'nope'}) == (200, [])
 assert call(BASE + '/items', query={'name': '%'}) == (200, [])
 assert call(BASE + '/items')[0] == 400

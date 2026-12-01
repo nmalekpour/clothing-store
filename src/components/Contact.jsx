@@ -9,9 +9,9 @@ export default function Contact() {
 
   return (
     <div className="contact-page">
-      <header className="editorial-heading"><p className="eyebrow">CUSTOMER CARE</p><h1>A little help.<br /><em>A personal touch.</em></h1><p>Questions about an order, a return, or an item you received? Start here. Include your confirmation number so our team can understand your request.</p></header>
+      <header className="editorial-heading"><p className="eyebrow">CUSTOMER CARE</p><h1>A little help.<br /><em>A personal touch.</em></h1><p>Questions about an order, a return, or which size fits your bunny? Start here. Include your confirmation number so our team can understand your request.</p></header>
       <div className="contact-layout">
-        <section className="support-info" aria-labelledby="support-heading"><p className="eyebrow">LET’S TALK</p><h2 id="support-heading">How can we help?</h2><p>For returns, damaged items, incorrect orders, or general product questions, contact our Customer Care team.</p><dl><dt>Customer Care email</dt><dd>Email contact details coming soon</dd><dt>Support hours</dt><dd>Monday–Friday, 9 AM–5 PM Central Time</dd><dt>Response time</dt><dd>Within two business days</dd></dl></section>
+        <section className="support-info" aria-labelledby="support-heading"><p className="eyebrow">LET’S TALK</p><h2 id="support-heading">How can we help?</h2><p>For returns, damaged items, incorrect orders, sizing help, or general product questions, contact our Customer Care team.</p><dl><dt>Customer Care email</dt><dd>Email contact details coming soon</dd><dt>Support hours</dt><dd>Monday–Friday, 9 AM–5 PM Central Time</dd><dt>Response time</dt><dd>Within two business days</dd></dl></section>
         <section className="contact-form-panel" aria-labelledby="form-heading"><h2 id="form-heading">Send an inquiry</h2><p className="form-intro">All fields are required unless marked optional.</p>
           <form onSubmit={handleSubmit} onChange={() => setSubmitted(false)}>
             <div className="contact-fields"><div><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required maxLength={100} pattern=".*\S.*" /></div><div><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} /></div></div>

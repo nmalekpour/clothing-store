@@ -5,6 +5,8 @@ import useInventory from '../useInventory'
 import useQuote from '../useQuote'
 import QuoteStatus from './QuoteStatus'
 import InventoryStatus from './InventoryStatus'
+import ProductMedia from './ProductMedia'
+import { featuredFirst } from '../featured'
 
 const formatPrice = (amount) =>
   amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
@@ -82,16 +84,16 @@ function Purchase() {
 
   return (
     <div className="purchase">
-      <header className="shop-heading"><p className="eyebrow">FIND YOUR NEXT FAVORITE</p><h1 className="page-title">The Collection</h1><p>Distinctive pieces. Endless ways to make them your own.</p></header>
+      <header className="shop-heading"><p className="eyebrow">FIND THEIR NEXT FAVORITE</p><h1 className="page-title">The Burrow Shop</h1><p>Houses, accessories and funny little extras, all made for bunnies.</p></header>
 
       <InventoryStatus loading={loading} error={error} reload={reload} />
       {!loading && !error && !products.length && <p role="status">No products are available right now.</p>}
       <div className="purchase-layout">
         <section className="catalog" aria-label="Products">
-          {products.map((product) => (
+          {featuredFirst(products).map((product) => (
             <article key={product.id} className="product-card">
               <div className="product-image">
-                <img src={product.image} alt={product.name} />
+                <ProductMedia product={product} />
                 {cart[product.id] > 0 && (
                   <span className="in-cart-badge">{cart[product.id]} in bag</span>
                 )}
