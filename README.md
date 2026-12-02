@@ -137,7 +137,7 @@ returns a confirmation and matching server total. Then complete the browser flow
 Inventory and orders live in the RDS MySQL instance `database-1` (us-east-2), database `clothingstore`.
 
 - `backend/db/schema.sql` creates `ITEM`, `CUSTOMER_ORDER`, `CUSTOMER_ORDER_LINE_ITEM`,
-  `PAYMENT_INFO`, and `SHIPPING_INFO` and seeds the seventeen products. **It drops those tables first.**
+  `PAYMENT_INFO`, and `SHIPPING_INFO` and seeds the nineteen products. **It drops those tables first.**
   `ITEM.ITEM_NUMBER` is the product `id` the API and cart use; `ITEM.IMAGE` holds the frontend image path.
 - `backend/db/test_order.sql` inserts one order by hand and reads it back with a join.
 - The inventory Lambda reads `ITEM`. The order Lambda reads stock and prices from `ITEM`, then in one

@@ -31,10 +31,10 @@ export default function SiteLayout({ children }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <div className="brand-note">Free shipping on orders over $50 · Cute, cozy things for your bunny</div>
+      <div className="brand-note">Free shipping on orders over $150 · Thoughtfully designed for rabbits</div>
       <header className="site-header">
         <div className="header-inner">
-          <Link className="wordmark" to="/">Burrow<span>THE BUNNY BOUTIQUE</span></Link>
+          <Link className="wordmark" to="/">Burrow<span>HOME GOODS FOR RABBITS</span></Link>
           <nav aria-label="Main navigation">
             {links.map(([path, label]) => <NavLink key={path} to={path} end={path === '/'}>{label}</NavLink>)}
           </nav>
@@ -50,11 +50,11 @@ export default function SiteLayout({ children }) {
       </main>
       <footer className="site-footer">
         <div className="footer-inner">
-          <div className="footer-brand"><Link className="wordmark" to="/">Burrow</Link><p>Houses, accessories and funny things<br />made just for bunnies.</p></div>
+          <div className="footer-brand"><Link className="wordmark" to="/">Burrow</Link><p>Houses, carriers and accessories<br />designed for pet rabbits.</p></div>
           <div><h2>Explore</h2><Link to="/">Home</Link><Link to="/purchase">Shop the collection</Link><Link to="/about">About us</Link></div>
           <div><h2>Customer Care</h2><Link to="/contact">Contact us</Link><Link to="/contact#returns">Returns & support</Link><Link to="/contact#faq">Frequently asked questions</Link></div>
         </div>
-        <div className="footer-bottom"><span>© {currentYear} Burrow</span><span>Picked with love. Approved by bunnies.</span></div>
+        <div className="footer-bottom"><span>© {currentYear} Burrow</span><span>Designed for rabbits. Made to last.</span></div>
       </footer>
     </>
   )

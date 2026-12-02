@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { CATEGORIES, categoryOf, findCategory, inCategory } from '../categories'
 import { loadCart } from '../cart'
 import useInventory from '../useInventory'
 import useQuote from '../useQuote'
 import QuoteStatus from './QuoteStatus'
 import InventoryStatus from './InventoryStatus'
 import ProductMedia from './ProductMedia'
-import { featuredFirst } from '../featured'
 
 const formatPrice = (amount) =>
   amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
@@ -39,6 +39,7 @@ function Stepper({ value, min, max, onChange, label }) {
 
 function Purchase() {
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
   const { products, loading, error, reload } = useInventory()
   const [cart, setCart] = useState(loadCart)
   const pricing = useQuote(cart)
@@ -71,6 +72,8 @@ function Purchase() {
     setTimeout(() => setJustAdded((current) => (current === index ? null : current)), 1200)
   }
 
+  const activeCategory = findCategory(searchParams.get('category'))
+  const visibleProducts = inCategory(products, activeCategory.slug)
   const cartLines = products.filter((product) => cart[product.id] > 0)
   const itemCount = quote?.itemCount
   const cartIssue = !!quote?.unavailable.length
@@ -84,13 +87,28 @@ function Purchase() {
 
   return (
     <div className="purchase">
-      <header className="shop-heading"><p className="eyebrow">FIND THEIR NEXT FAVORITE</p><h1 className="page-title">The Burrow Shop</h1><p>Houses, accessories and funny little extras, all made for bunnies.</p></header>
+      <header className="shop-heading"><p className="eyebrow">SHOP</p><h1 className="page-title">The Collection</h1><p>Houses, carriers and accessories, each designed for rabbits.</p></header>
 
       <InventoryStatus loading={loading} error={error} reload={reload} />
       {!loading && !error && !products.length && <p role="status">No products are available right now.</p>}
       <div className="purchase-layout">
-        <section className="catalog" aria-label="Products">
-          {featuredFirst(products).map((product) => (
+        <div className="catalog-column">
+        <nav className="category-tabs" aria-label="Product categories">
+          {CATEGORIES.map((category) => (
+            <button
+              key={category.slug}
+              type="button"
+              aria-pressed={category.slug === activeCategory.slug}
+              onClick={() => setSearchParams({ category: category.slug }, { replace: true })}
+            >
+              {category.label}
+              {!loading && !error && <span className="category-count">{products.filter(product => categoryOf(product) === category.slug).length}</span>}
+            </button>
+          ))}
+        </nav>
+        <section className="catalog" aria-label={`${activeCategory.label} products`}>
+          {!loading && !error && products.length > 0 && !visibleProducts.length && <p role="status">Nothing in {activeCategory.label} right now.</p>}
+          {visibleProducts.map((product) => (
             <article key={product.id} className="product-card">
               <div className="product-image">
                 <ProductMedia product={product} />
@@ -124,6 +142,7 @@ function Purchase() {
             </article>
           ))}
         </section>
+        </div>
 
         <aside className="cart">
           <form onSubmit={handleCheckout}>

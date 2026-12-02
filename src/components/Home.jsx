@@ -12,11 +12,11 @@ export default function Home() {
     <div className="home-page">
       <section className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">THE BUNNY BOUTIQUE</p>
-          <h1>Cute things for<br /><em>your favorite bunny.</em></h1>
-          <p>Cozy houses, sweet accessories and plenty of funny little things, all made for pet rabbits.</p>
-          <Link className="btn btn-primary" to="/purchase">Shop the burrow <span aria-hidden="true">↗</span></Link>
-          <span className="hero-caption">Picked with love. Approved by bunnies.</span>
+          <p className="eyebrow">THE RABBIT COLLECTION</p>
+          <h1>Beautiful things for<br /><em>the rabbits we love.</em></h1>
+          <p>Houses, carriers and accessories designed around how rabbits really live, and made to look good in your home.</p>
+          <Link className="btn btn-primary" to="/purchase">Shop the collection <span aria-hidden="true">↗</span></Link>
+          <span className="hero-caption">Designed for rabbits. Made to last.</span>
         </div>
         <div className="hero-image">
           {reduceMotion
@@ -28,7 +28,7 @@ export default function Home() {
       </section>
 
       <section className="featured-section" aria-labelledby="featured-heading">
-        <div className="section-heading"><div><p className="eyebrow">BUNNY-APPROVED PICKS</p><h2 id="featured-heading">Little Favorites</h2></div><Link className="text-link" to="/purchase">See everything <span aria-hidden="true">→</span></Link></div>
+        <div className="section-heading"><div><p className="eyebrow">FEATURED</p><h2 id="featured-heading">Our Favorites</h2></div><Link className="text-link" to="/purchase">See everything <span aria-hidden="true">→</span></Link></div>
         <InventoryStatus {...inventory} />
         {!inventory.loading && !inventory.error && !products.length && <p>No products are available right now.</p>}
         <div className="featured-grid">
@@ -42,13 +42,13 @@ export default function Home() {
       <section className="philosophy">
         <div className="philosophy-copy">
           <p className="eyebrow">OUR PHILOSOPHY</p>
-          <h2>Everything here<br />is made for bunnies.</h2>
-          <p>No dog toys in disguise. Every house, carrier and accessory is sized for rabbits, made from bunny-safe materials, and cute (or funny) enough to make you smile.</p>
+          <h2>Made for rabbits,<br />not adapted for them.</h2>
+          <p>Every house, carrier and accessory is sized for rabbits and made from rabbit-safe materials, with the same care you would want in anything you bring home.</p>
           <Link className="text-link" to="/about">Discover our story <span aria-hidden="true">→</span></Link>
         </div>
         <img className="philosophy-media" src="/images/garden-hutch.jpg" alt="A wooden garden hutch with flowers on the roof and bunnies on the lawn" loading="lazy" />
       </section>
-      <div className="care-banner"><div><p className="eyebrow">HERE WHEN YOU NEED US</p><h2>Questions about your bunny’s new favorite thing?</h2></div><Link className="btn" to="/contact">Contact our team</Link></div>
+      <div className="care-banner"><div><p className="eyebrow">HERE WHEN YOU NEED US</p><h2>Questions about an order or a product?</h2></div><Link className="btn" to="/contact">Contact our team</Link></div>
     </div>
   )
 }

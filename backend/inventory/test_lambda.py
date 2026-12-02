@@ -22,12 +22,12 @@ def call(resource, path=None, query=None):
 
 
 status, body = call(BASE)
-assert status == 200 and len(body) == 17
+assert status == 200 and len(body) == 19
 assert set(body[0]) == {'id', 'name', 'price', 'description', 'image', 'availableQty'}
-assert body[0] == {'id': 0, 'name': 'Personalized A-Frame Bunny Cottage', 'price': 149.0, 'availableQty': 6,
+assert body[0] == {'id': 0, 'name': 'Personalized A-Frame Bunny Cottage', 'price': 345.0, 'availableQty': 6,
                    'description': 'Two-level wooden A-frame with stairs, a balcony, and a name plaque made for your bunny.',
                    'image': '/images/aframe-cottage.jpg'}
-assert [i['id'] for i in body] == list(range(17))
+assert [i['id'] for i in body] == [i for i in range(23) if i not in (10, 12, 13, 17)]
 
 assert call(BASE + '/items/{id}', {'id': '2'}) == (200, body[2])
 assert call(BASE + '/items/{id}', {'id': '99'})[0] == 404
