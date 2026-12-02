@@ -10,12 +10,12 @@ VALUES ('Test Customer', '4111111111111111', '12/28', '123');
 SET @payment_id = LAST_INSERT_ID();
 
 INSERT INTO CUSTOMER_ORDER (CONFIRMATION_NUMBER, CUSTOMER_NAME, CUSTOMER_EMAIL, SHIPPING_INFO_ID_FK, PAYMENT_INFO_ID_FK, TOTAL)
-VALUES ('CS-TEST0001', 'Test Customer', 'test@example.com', @shipping_id, @payment_id, 460.00);
+VALUES ('CS-TEST0001', 'Test Customer', 'test@example.com', @shipping_id, @payment_id, 435.00);
 SET @order_id = LAST_INSERT_ID();
 
 INSERT INTO CUSTOMER_ORDER_LINE_ITEM (ITEM_ID, ITEM_NAME, QUANTITY, UNIT_PRICE, CUSTOMER_ORDER_ID_FK) VALUES
-  (0, 'Sage Dress', 1, 280.00, @order_id),
-  (1, 'White Tank', 2, 90.00, @order_id);
+  (0, 'Personalized A-Frame Bunny Cottage', 1, 345.00, @order_id),
+  (7, 'Bunny Ears Balaclava', 2, 45.00, @order_id);
 
 SELECT o.ID, o.CONFIRMATION_NUMBER, o.CUSTOMER_NAME, o.STATUS, o.TOTAL,
        s.CITY, s.STATE, p.HOLDER_NAME,
